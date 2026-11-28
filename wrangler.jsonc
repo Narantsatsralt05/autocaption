@@ -1,0 +1,25 @@
+{
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "autocaption",
+  "main": "worker/index.ts",
+  "compatibility_date": "2026-11-01",
+  "account_id": "3dc16437be3a9c1f8ee8146356f990a6",
+  "assets": {
+    "not_found_handling": "single-page-application",
+    "run_worker_first": ["/api/*"]
+  },
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "autocaption-db",
+      "database_id": "e0c2dc8b-3492-45b2-98a8-9fd663543b2f",
+      "migrations_dir": "migrations"
+    }
+  ],
+  "r2_buckets": [{ "binding": "MEDIA", "bucket_name": "autocaption-media" }],
+  "observability": { "enabled": true }
+  // Secrets (set with `wrangler secret put`):
+  //   SPEECHMATICS_API_KEY  – Speechmatics batch API key
+  //   MEDIA_SIGNING_SECRET  – random string used to sign media URLs
+  //   APP_PASSCODE          – optional; when set, the app asks for it
+}
